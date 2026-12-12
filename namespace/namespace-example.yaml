@@ -1,0 +1,61 @@
+# Three namespaces for a simple layout
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: databases
+  labels:
+    team: data
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: elasticsearch
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: services
+---
+# Limit total resources the "databases" namespace can use
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: databases-quota
+  namespace: databases
+spec:
+  hard:
+    pods: "10"
+    requests.cpu: "2"
+    requests.memory: 4Gi
+    limits.cpu: "4"
+    limits.memory: 8Gi
+---
+# Default requests/limits for pods that don't set any
+# (required when a CPU/memory quota exists, otherwise pods are rejected)
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: databases-defaults
+  namespace: databases
+spec:
+  limits:
+  - type: Container
+    defaultRequest:
+      cpu: 100m
+      memory: 128Mi
+    default:
+      cpu: 500m
+      memory: 512Mi
+---
+# Example pod placed in a namespace
+apiVersion: v1
+kind: Pod
+metadata:
+  name: example-pod
+  namespace: services
+spec:
+  containers:
+  - name: nginx
+    image: nginx:1.27
+    ports:
+    - containerPort: 80
