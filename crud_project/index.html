@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple CRUD</title>
+  <style>
+    body { font-family: sans-serif; max-width: 600px; margin: 40px auto; }
+    form { display: inline; }
+    li { margin: 8px 0; }
+    input[type=text] { padding: 4px; }
+  </style>
+</head>
+<body>
+  <h2>Items</h2>
+
+  <form action="/add" method="post">
+    <input type="text" name="name" placeholder="New item" required>
+    <button type="submit">Add</button>
+  </form>
+
+  <ul>
+    {% for item in items %}
+    <li>
+      <form action="/update/{{ item._id }}" method="post">
+        <input type="text" name="name" value="{{ item.name }}" required>
+        <button type="submit">Update</button>
+      </form>
+      <form action="/delete/{{ item._id }}" method="post">
+        <button type="submit">Delete</button>
+      </form>
+    </li>
+    {% else %}
+    <li>No items yet.</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
