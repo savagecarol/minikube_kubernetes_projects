@@ -64,8 +64,8 @@ minikube image ls | grep flask-crud
 ## Step 4: Create the Secret and ConfigMap
 
 ```bash
-kubectl apply -f k8s/secret.yaml
-kubectl apply -f k8s/configmap.yaml
+kubectl apply -f secret.yaml
+kubectl apply -f configmap.yaml
 ```
 
 Verify:
